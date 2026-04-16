@@ -1,0 +1,459 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #192126;
+  background: #f5f0e8;
+}
+
+.dark {
+  color: #e2e0dc;
+  background: #151a1e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Sora", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(32, 49, 61, 0.25);
+  border-radius: 999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Dark mode option elements */
+.dark select option {
+  background: #1e272e;
+  color: #e2e0dc;
+}
+
+/* Textarea auto-height animation */
+.textarea-autosize {
+  transition: height 0.15s ease;
+  field-sizing: content;
+}
+
+/* Scrollbar for sidebars */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+/* Transcript card scrollbar */
+.transcript-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.transcript-scroll::-webkit-scrollbar-thumb {
+  background: rgba(32, 49, 61, 0.15);
+  border-radius: 999px;
+}
+.dark .transcript-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ═══ Debate Mode animations ═══ */
+
+/* Debate card subtle left-border accent */
+.debate-card {
+  border-left: 3px solid rgba(233, 118, 82, 0.35);
+}
+.dark .debate-card {
+  border-left: 3px solid rgba(233, 118, 82, 0.2);
+}
+
+/* Message entry animation — slide-in from left + fade */
+.debate-msg-enter {
+  animation: debate-slide-in 0.2s ease-out forwards;
+}
+@keyframes debate-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px) translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+/* Rebuttal flash — quick accent pulse on arrival */
+.debate-rebuttal-flash {
+  animation: debate-slide-in 0.2s ease-out forwards, rebuttal-pulse 0.6s ease-out;
+}
+@keyframes rebuttal-pulse {
+  0% {
+    box-shadow: inset 0 0 0 0 rgba(244, 63, 94, 0.15);
+  }
+  30% {
+    box-shadow: inset 0 0 0 2px rgba(244, 63, 94, 0.2);
+  }
+  100% {
+    box-shadow: inset 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+}
+
+/* Avatar pulse for rebuttals */
+.debate-avatar-pulse {
+  animation: avatar-ring 0.5s ease-out;
+}
+@keyframes avatar-ring {
+  0% {
+    filter: brightness(1);
+  }
+  30% {
+    filter: brightness(1.25);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+/* Fire icon pulse for live debate */
+.debate-fire-pulse {
+  animation: fire-pulse 2s ease-in-out infinite;
+}
+@keyframes fire-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* ═══ Thinking Stream ═══ */
+
+/* Container entry */
+.thinking-stream-enter {
+  animation: thinking-stream-in 0.2s ease-out forwards;
+}
+@keyframes thinking-stream-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Individual thinking line entry */
+.thinking-line-enter {
+  animation: thinking-line-in 0.15s ease-out forwards;
+  opacity: 0;
+}
+@keyframes thinking-line-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Thinking dots animation */
+.thinking-dots span {
+  animation: thinking-dot-bounce 1.4s ease-in-out infinite;
+}
+.thinking-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.thinking-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes thinking-dot-bounce {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* ═══ Reply Preview ═══ */
+
+.reply-preview-enter {
+  animation: reply-preview-in 0.15s ease-out forwards;
+}
+@keyframes reply-preview-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ═══ Debate Timeline ═══ */
+
+.timeline-enter {
+  animation: timeline-in 0.25s ease-out forwards;
+}
+@keyframes timeline-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ═══ Agent Status Indicator ═══ */
+
+.agent-status-thinking {
+  animation: agent-status-pulse 2s ease-in-out infinite;
+}
+.agent-status-typing {
+  animation: agent-status-pulse 1.5s ease-in-out infinite;
+}
+.agent-status-responding {
+  animation: agent-status-pulse 1s ease-in-out infinite;
+}
+@keyframes agent-status-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* ═══ Planning Mode ═══ */
+
+/* Node entry animation */
+.plan-node-enter {
+  animation: plan-node-in 0.25s ease-out both;
+}
+@keyframes plan-node-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Running node pulse */
+.plan-node-running {
+  animation: plan-node-pulse 2s ease-in-out infinite;
+}
+@keyframes plan-node-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+  50% {
+    box-shadow: 0 0 12px 3px rgba(245, 158, 11, 0.15);
+  }
+}
+
+/* Subtask expand animation */
+.plan-subtask-enter {
+  animation: plan-subtask-in 0.2s ease-out forwards;
+}
+@keyframes plan-subtask-in {
+  0% {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    max-height: 500px;
+    transform: translateY(0);
+  }
+}
+
+/* Edge progressive draw */
+.plan-edge-draw {
+  animation: plan-edge-in 0.3s ease-out both;
+}
+@keyframes plan-edge-in {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  100% {
+    height: 16px;
+    opacity: 1;
+  }
+}
+
+/* Controller entry */
+.plan-controller-enter {
+  animation: plan-controller-in 0.25s ease-out forwards;
+}
+@keyframes plan-controller-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Run button subtle pulse */
+.plan-run-btn {
+  animation: plan-run-glow 2s ease-in-out infinite;
+}
+@keyframes plan-run-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(233, 118, 82, 0);
+  }
+  50% {
+    box-shadow: 0 0 10px 3px rgba(233, 118, 82, 0.2);
+  }
+}
+
+/* Spinner */
+.plan-spin {
+  animation: plan-spin-rotate 1.5s linear infinite;
+}
+@keyframes plan-spin-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Progress bar fill */
+.plan-progress-fill {
+  animation: plan-progress-shimmer 2s ease-in-out infinite;
+}
+@keyframes plan-progress-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Editor entry */
+.plan-editor-enter {
+  animation: plan-editor-in 0.2s ease-out forwards;
+}
+@keyframes plan-editor-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Version history entry */
+.plan-version-enter {
+  animation: plan-version-in 0.2s ease-out forwards;
+}
+@keyframes plan-version-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Summary panel entry */
+.plan-summary-enter {
+  animation: plan-summary-in 0.2s ease-out forwards;
+}
+@keyframes plan-summary-in {
+  0% {
+    opacity: 0;
+    transform: translateX(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Detail panel entry */
+.plan-detail-enter {
+  animation: plan-detail-in 0.2s ease-out forwards;
+}
+@keyframes plan-detail-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Plan card border accent */
+.plan-card {
+  border-left: 3px solid rgba(233, 118, 82, 0.3);
+}
+.dark .plan-card {
+  border-left: 3px solid rgba(233, 118, 82, 0.15);
+}
+
+/* Two-panel layout slide */
+.plan-panel-slide-in {
+  animation: plan-panel-in 0.3s ease-out forwards;
+}
+@keyframes plan-panel-in {
+  0% {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
